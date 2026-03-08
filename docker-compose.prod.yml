@@ -1,0 +1,29 @@
+version: "3.9"
+services:
+  app:
+    build: .
+    container_name: cute-shop-app
+    restart: unless-stopped
+    env_file:
+      - .env
+    depends_on:
+      - mysql
+    ports:
+      - "3000:3000"
+
+  mysql:
+    image: mysql:8.4
+    container_name: cute-shop-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: cute_shop_by_peguy
+      MYSQL_USER: peguy
+      MYSQL_PASSWORD: peguypassword
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+
+volumes:
+  mysql_data:

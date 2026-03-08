@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6e4e8;
+  --foreground: #382529;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+}
+
+input,
+select,
+textarea {
+  @apply rounded-md border border-[#cfaeb7] bg-white/90 px-3 py-2 outline-none ring-0;
+}
+
+button {
+  @apply transition-all duration-200 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+a,
+button,
+input,
+select,
+textarea,
+div {
+  @apply transition-colors duration-200;
+}
